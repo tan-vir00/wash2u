@@ -25,13 +25,13 @@ await db.exec(`
   alter table storage.objects enable row level security;
 `);
 for (const f of ['migrations/001_schema.sql', 'migrations/002_functions.sql', 'migrations/003_rls.sql', 'seed.sql']) await db.exec(sql(f));
-await db.exec(`
-  grant usage on schema public to anon, authenticated, service_role;
-  grant select on all tables in schema public to anon;
-  grant all on all tables in schema public to authenticated, service_role;
-  grant execute on all functions in schema public to authenticated, service_role;
-  revoke execute on function create_booking(jsonb) from authenticated;
-`);
+// Without 004 (fresh Supabase project with auto-expose off) the public site cannot read services at all.
+await as('anon');
+ok((await throws(`select * from services`))?.includes('permission denied'), 'before 004_grants: anon cannot read services (reproduces the empty site)');
+await as(null);
+await db.exec(sql('migrations/004_grants.sql'));
+await db.exec(sql('migrations/004_grants.sql')); // idempotent
+await db.exec(`revoke execute on function create_booking(jsonb) from authenticated`);
 console.log('migrations applied');
 
 const [admin] = await q(`insert into auth.users(email, raw_user_meta_data) values ('admin@x.test','{"full_name":"Admin"}') returning id`);

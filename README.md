@@ -7,10 +7,17 @@ Business rules (price lookup, capacity, coverage, commission, status transitions
 ## Setup
 
 1. **Supabase project**: create one at supabase.com.
-2. **Run SQL** in the SQL editor, in this order: `001_schema.sql`, `002_functions.sql`, `003_rls.sql`, then `supabase/seed.sql`.
+2. **Run SQL** in the SQL editor, in this order: `001_schema.sql`, `002_functions.sql`, `003_rls.sql`, `004_grants.sql`, then `supabase/seed.sql`. (`004_grants.sql` is required on new Supabase projects, otherwise the site cannot read any data.)
 3. **Auth settings** (Authentication → Providers → Email): decide whether to require email confirmation. Phone OTP needs an SMS provider configured in Supabase; it is not wired into the UI.
 4. **Environment**: `cp .env.example .env.local` and fill the values (URL, anon key, service-role key, site URL). The service-role key is server-only; never prefix it with `NEXT_PUBLIC_`.
 5. `npm install && npm run dev` → http://localhost:3000. Set the env vars **before** `npm run build`.
+
+## Services not showing?
+
+Open `https://YOUR-SITE/api/health`. It lists which environment variables are set and whether `services` is readable, with a hint:
+- `env` shows `false` → add the variable in Vercel (Settings → Environment Variables) and **Redeploy**.
+- `permission denied` error → run `supabase/migrations/004_grants.sql`.
+- `rows: 0` → run `supabase/seed.sql`.
 
 ## Create the first admin
 

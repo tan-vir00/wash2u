@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
-import { getServices, getAddons } from '@/lib/data';
-import { ConfigNotice, Empty, PageHero, ServiceCard } from '@/components/ui';
+import { getServices, getAddons, getCatalogProblem } from '@/lib/data';
+import { ConfigNotice, CatalogProblem, Empty, PageHero, ServiceCard } from '@/components/ui';
 import { bdt } from '@/lib/format';
 
 export const revalidate = 60;
@@ -17,6 +17,7 @@ export default async function ServicesPage() {
     <>
       <PageHero eyebrow="Services" title="Doorstep car and bike cleaning in Sylhet">Choose the package that fits your vehicle. Every service is performed at your chosen location.</PageHero>
       <ConfigNotice />
+      {services.length === 0 && <CatalogProblem message={await getCatalogProblem()} />}
       <div className="container-x section space-y-14">
         {groups.map(([title, vt]) => {
           const list = services.filter((s) => s.vehicle_types.includes(vt));

@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Check } from 'lucide-react';
-import { getServices } from '@/lib/data';
-import { ConfigNotice, Empty, PageHero } from '@/components/ui';
+import { getServices, getCatalogProblem } from '@/lib/data';
+import { ConfigNotice, CatalogProblem, Empty, PageHero } from '@/components/ui';
 import { bdt } from '@/lib/format';
 
 export const revalidate = 60;
@@ -18,6 +18,7 @@ export default async function PricingPage() {
     <>
       <PageHero eyebrow="Pricing" title="Transparent pricing, compare every package">Prices come straight from our live catalog. The total is always shown before you confirm a booking.</PageHero>
       <ConfigNotice />
+      {services.length === 0 && <CatalogProblem message={await getCatalogProblem()} />}
       <div className="container-x section space-y-14">
         {(['car', 'motorcycle'] as const).map((vt) => {
           const list = services.filter((s) => s.vehicle_types.includes(vt));

@@ -43,3 +43,13 @@ export const startingPrice = (services: Service[], vt: 'car' | 'motorcycle') => 
   const p = services.filter((s) => s.vehicle_types.includes(vt)).map((s) => s.price);
   return p.length ? Math.min(...p) : null;
 };
+
+/** Why is the catalog empty? Used to show a useful message instead of a silent blank page. */
+export async function getCatalogProblem(): Promise<string | null> {
+  const db = createClient();
+  if (!db) return null; // ConfigNotice covers this
+  const { count, error } = await db.from('services').select('id', { count: 'exact', head: true }).eq('active', true);
+  if (error) { console.error('catalog query failed:', error.code, error.message); return `Could not load services (${error.code ?? 'error'}: ${error.message}). Run supabase/migrations/004_grants.sql in the Supabase SQL editor.`; }
+  if (!count) return 'No active services found. Run supabase/seed.sql, or add services in Admin → Services.';
+  return null;
+}

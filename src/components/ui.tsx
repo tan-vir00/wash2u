@@ -32,6 +32,15 @@ export function ConfigNotice() {
   );
 }
 
+export function CatalogProblem({ message }: { message: string | null }) {
+  if (!message) return null;
+  return (
+    <div role="alert" className="container-x my-6">
+      <div className="flex gap-3 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900"><AlertTriangle className="mt-0.5 shrink-0" size={18} /><p>{message}</p></div>
+    </div>
+  );
+}
+
 export function Empty({ children }: { children: React.ReactNode }) {
   return <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-muted">{children}</div>;
 }

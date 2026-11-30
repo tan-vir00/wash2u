@@ -1,9 +1,9 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { CalendarClock, MapPin, ListChecks, Clock, Wallet, ShieldCheck, Users, Smile, CalendarRange, Building2, Star, ArrowRight } from 'lucide-react';
-import { getServices, getAreas, getPlans, getReviews, getSettings, startingPrice } from '@/lib/data';
+import { getServices, getAreas, getPlans, getReviews, getSettings, startingPrice, getCatalogProblem } from '@/lib/data';
 import { BookingWidget } from '@/components/BookingWidget';
-import { ConfigNotice, ServiceCard, Empty } from '@/components/ui';
+import { ConfigNotice, CatalogProblem, ServiceCard, Empty } from '@/components/ui';
 import { bdt } from '@/lib/format';
 
 export const revalidate = 60;
@@ -44,6 +44,7 @@ export default async function Home() {
         </div>
       </section>
       <ConfigNotice />
+      {services.length === 0 && <CatalogProblem message={await getCatalogProblem()} />}
 
       <section className="section" aria-labelledby="how">
         <div className="container-x">

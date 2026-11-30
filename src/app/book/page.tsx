@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
-import { getServices, getAddons, getAreas, getSettings, getSessionUser } from '@/lib/data';
+import { getServices, getAddons, getAreas, getSettings, getSessionUser, getCatalogProblem } from '@/lib/data';
 import { createClient } from '@/lib/supabase/server';
 import { BookingWizard, type Prefill } from '@/components/BookingWizard';
-import { ConfigNotice, PageHero } from '@/components/ui';
+import { ConfigNotice, CatalogProblem, PageHero } from '@/components/ui';
 import { todayDhaka } from '@/lib/format';
 
 export const dynamic = 'force-dynamic';
@@ -34,6 +34,7 @@ export default async function BookPage({ searchParams }: { searchParams: { vehic
     <>
       <PageHero eyebrow="Booking" title="Book your wash" />
       <ConfigNotice />
+      {services.length === 0 && <CatalogProblem message={await getCatalogProblem()} />}
       <div className="container-x section !pt-10">
         <BookingWizard services={services} addons={addons} areas={areas} codEnabled={Boolean(settings.cod_enabled)} signedIn={Boolean(user)} prefill={prefill}
           initial={{ vehicle, service: searchParams.service, area: searchParams.area }} />
