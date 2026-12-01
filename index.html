@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wash2You — Doorstep Car & Motorcycle Wash · Sylhet</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: { DEFAULT: '#0B1D35', 700: '#13294a', 600: '#1b3a63' },
+            teal: { DEFAULT: '#008F91', 600: '#007678', 50: '#e6f4f4' },
+            surface: '#F5F7FA',
+            ink: '#172B3A',
+            muted: '#64748B',
+          },
+          fontFamily: {
+            heading: ['"Manrope"', 'system-ui', 'sans-serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            card: '0 1px 2px rgba(11,29,53,.05), 0 8px 24px -12px rgba(11,29,53,.15)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; color: #172B3A; background-color: #F5F7FA; }
+    h1, h2, h3, h4, .font-heading { font-family: 'Manrope', system-ui, sans-serif; }
+    .container-x { max-width: 1200px; margin-left: auto; margin-right: auto; padding-left: 1.25rem; padding-right: 1.25rem; }
+  </style>
+</head>
+<body class="antialiased selection:bg-teal/20 selection:text-navy">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200/80">
+    <div class="container-x h-16 flex items-center justify-between gap-4">
+      <a href="#" onclick="switchView('storefront')" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-xl bg-navy flex items-center justify-center text-white font-heading font-extrabold text-lg shadow-sm group-hover:bg-teal transition-colors">
+          W2
+        </div>
+        <div>
+          <span class="font-heading font-extrabold text-xl tracking-tight text-navy">Wash<span class="text-teal">2</span>You</span>
+          <span class="hidden sm:inline-block ml-2 text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-teal-50 text-teal">Sylhet</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
+        <a href="#booking-wizard" onclick="switchView('storefront')" class="hover:text-teal transition-colors">Book a Wash</a>
+        <a href="#services" onclick="switchView('storefront')" class="hover:text-teal transition-colors">Services & Pricing</a>
+        <a href="#how-it-works" onclick="switchView('storefront')" class="hover:text-teal transition-colors">How It Works</a>
+        <a href="#areas" onclick="switchView('storefront')" class="hover:text-teal transition-colors">Service Areas</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button onclick="openAdminModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 text-navy hover:bg-slate-50 transition-colors">
+          <svg class="w-4 h-4 text-teal" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+          <span id="adminNavLabel">Admin Demo</span>
+        </button>
+        <a href="#booking-wizard" onclick="switchView('storefront')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-teal text-white hover:bg-teal-600 transition-colors shadow-sm">
+          Book Now
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== STOREFRONT VIEW ==================== -->
+  <main id="storefrontView">
+
+    <!-- Hero + Quick Booking Bar -->
+    <section class="relative overflow-hidden bg-navy text-white">
+      <div class="absolute inset-0 opacity-15 pointer-events-none" style="background-image: radial-gradient(#008F91 1px, transparent 1px); background-size: 24px 24px;"></div>
+      <div class="container-x relative py-12 sm:py-16 lg:py-20 grid lg:grid-cols-[1.15fr_0.85fr] gap-10 items-center">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-teal-50 text-xs font-semibold tracking-wide uppercase">
+            <span class="w-2 h-2 rounded-full bg-teal animate-pulse"></span>
+            Doorstep Vehicle Cleaning · Sylhet
+          </div>
+          <h1 class="mt-4 text-3xl sm:text-5xl font-extrabold leading-[1.1] tracking-tight text-white">
+            Car & Bike Wash, Delivered to Your Doorstep.
+          </h1>
+          <p class="mt-4 text-slate-300 text-base sm:text-lg max-w-xl leading-relaxed">
+            Skip the washing-center queue. Our trained team arrives at your home or office in Zindabazar, Amberkhana, Subid Bazar & Upashahar with eco-friendly foam and equipment.
+          </p>
+
+          <div class="mt-6 flex flex-wrap items-center gap-4 text-sm text-slate-200">
+            <div class="flex items-center gap-2 bg-white/5 border border-white/10 px-3.5 py-2 rounded-xl">
+              <span class="text-teal font-bold">Motorcycle</span> from <strong class="text-white font-heading">৳150</strong>
+            </div>
+            <div class="flex items-center gap-2 bg-white/5 border border-white/10 px-3.5 py-2 rounded-xl">
+              <span class="text-teal font-bold">Car</span> from <strong class="text-white font-heading">৳500</strong>
+            </div>
+            <div class="flex items-center gap-1.5 text-xs text-slate-300">
+              <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              Cash on Delivery Available
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Start Card -->
+        <div class="bg-white text-ink rounded-2xl p-6 shadow-2xl border border-slate-100">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="text-lg font-extrabold text-navy">Quick Booking Setup</h2>
+            <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-teal-50 text-teal">Instant Quote</span>
+          </div>
+
+          <div class="space-y-4">
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">1. Vehicle Type</label>
+              <div class="grid grid-cols-2 gap-2.5">
+                <button type="button" onclick="quickSelectVehicle('car')" id="quickBtnCar" class="quick-veh-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border-2 border-teal bg-teal-50/60 text-navy font-semibold text-sm transition-all">
+                  <span>🚗</span> Car (from ৳500)
+                </button>
+                <button type="button" onclick="quickSelectVehicle('motorcycle')" id="quickBtnBike" class="quick-veh-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border-2 border-slate-200 hover:border-slate-300 text-slate-700 font-semibold text-sm transition-all">
+                  <span>🏍️</span> Motorcycle (from ৳150)
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">2. Service Area (Sylhet)</label>
+              <select id="quickAreaSelect" onchange="syncAreaFromQuick(this.value)" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium text-navy focus:outline-none focus:ring-2 focus:ring-teal">
+                <option value="Zindabazar">Zindabazar, Sylhet</option>
+                <option value="Amberkhana">Amberkhana, Sylhet</option>
+                <option value="Subid Bazar">Subid Bazar, Sylhet</option>
+                <option value="Upashahar">Upashahar, Sylhet</option>
+                <option value="Shibganj">Shibganj, Sylhet</option>
+                <option value="Tilagarh">Tilagarh, Sylhet</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">3. Preferred Date</label>
+              <input type="date" id="quickDateInput" onchange="syncDateFromQuick(this.value)" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium text-navy focus:outline-none focus:ring-2 focus:ring-teal" />
+            </div>
+
+            <a href="#booking-wizard" onclick="scrollToWizard()" class="w-full inline-flex items-center justify-center gap-2 py-3 px-5 rounded-xl bg-navy hover:bg-navy-700 text-white font-semibold text-sm transition-colors shadow-sm">
+              Continue to Booking Options
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== INTERACTIVE BOOKING WIZARD ==================== -->
+    <section id="booking-wizard" class="py-12 sm:py-16">
+      <div class="container-x">
+        <div class="max-w-3xl mb-8">
+          <p class="text-xs font-bold uppercase tracking-widest text-teal">Interactive Booking Engine</p>
+          <h2 class="mt-1 text-2xl sm:text-3xl font-extrabold text-navy">Book Your Doorstep Wash</h2>
+          <p class="mt-1.5 text-sm sm:text-base text-muted">All prices are displayed in Bangladeshi Taka (৳ BDT). Select your vehicle, package, add-ons, and time slot below.</p>
+        </div>
+
+        <div class="grid lg:grid-cols-[1.65fr_1fr] gap-8 items-start">
+
+          <!-- Left Column: Multi-Step Wizard Card -->
+          <div class="bg-white rounded-2xl shadow-card border border-slate-200/80 overflow-hidden">
+            <!-- Step Indicator Bar -->
+            <div class="bg-slate-50 border-b border-slate-200/80 px-4 sm:px-6 py-4">
+              <div class="flex items-center justify-between gap-1 sm:gap-2" id="stepTabs">
+                <button type="button" onclick="goToStep(1)" class="step-tab flex-1 text-left group" data-step="1">
+                  <div class="flex items-center gap-2">
+                    <span class="step-badge w-6 h-6 rounded-full text-xs font-bold flex items-center justify-center bg-teal text-white">1</span>
+                    <span class="text-xs sm:text-sm font-bold text-navy hidden sm:inline">Vehicle</span>
+                  </div>
+                  <div class="mt-2 h-1 rounded-full bg-teal step-bar"></div>
+                </button>
+                <button type="button" onclick="goToStep(2)" class="step-tab flex-1 text-left group" data-step="2">
+                  <div class="flex items-center gap-2">
+                    <span class="step-badge w-6 h-6 rounded-full text-xs font-bold flex items-center justify-center bg-slate-200 text-slate-600">2</span>
+                    <span class="text-xs sm:text-sm font-semibold text-muted hidden sm:inline">Service</span>
+                  </div>
+                  <div class="mt-2 h-1 rounded-full bg-slate-200 step-bar"></div>
+                </button>
+                <button type="button" onclick="goToStep(3)" class="step-tab flex-1 text-left group" data-step="3">
+                  <div class="flex items-center gap-2">
+                    <span class="step-badge w-6 h-6 rounded-full text-xs font-bold flex items-center justify-center bg-slate-200 text-slate-600">3</span>
+                    <span class="text-xs sm:text-sm font-semibold text-muted hidden sm:inline">Location</span>
+                  </div>
+                  <div class="mt-2 h-1 rounded-full bg-slate-200 step-bar"></div>
+                </button>
+                <button type="button" onclick="goToStep(4)" class="step-tab flex-1 text-left group" data-step="4">
+                  <div class="flex items-center gap-2">
+                    <span class="step-badge w-6 h-6 rounded-full text-xs font-bold flex items-center justify-center bg-slate-200 text-slate-600">4</span>
+                    <span class="text-xs sm:text-sm font-semibold text-muted hidden sm:inline">Schedule</span>
+                  </div>
+                  <div class="mt-2 h-1 rounded-full bg-slate-200 step-bar"></div>
+                </button>
+                <button type="button" onclick="goToStep(5)" class="step-tab flex-1 text-left group" data-step="5">
+                  <div class="flex items-center gap-2">
+                    <span class="step-badge w-6 h-6 rounded-full text-xs font-bold flex items-center justify-center bg-slate-200 text-slate-600">5</span>
+                    <span class="text-xs sm:text-sm font-semibold text-muted hidden sm:inline">Confirm</span>
+                  </div>
+                  <div class="mt-2 h-1 rounded-full bg-slate-200 step-bar"></div>
+                </button>
+              </div>
+            </div>
+
+            <!-- Wizard Body -->
+            <form id="bookingForm" onsubmit="submitBooking(event)" class="p-6 sm:p-8">
+
+              <!-- STEP 1: VEHICLE -->
+              <div id="wizardStep1" class="wizard-panel space-y-6">
+                <div>
+                  <h3 class="text-lg font-extrabold text-navy">Step 1: Choose Your Vehicle</h3>
+                  <p class="text-sm text-muted">Select vehicle category and optional model details.</p>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="vehicleType" value="car" checked onchange="onVehicleChange('car')" class="peer sr-only" />
+                    <div class="p-5 rounded-2xl border-2 border-slate-200 peer-checked:border-teal peer-checked:bg-teal-50/40 hover:border-slate-300 transition-all">
+                      <div class="flex items-center justify-between">
+                        <span class="text-3xl">🚗</span>
+                        <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-navy text-white">From ৳500</span>
+                      </div>
+                      <h4 class="mt-3 font-heading font-bold text-base text-navy">Car / SUV / Microbus</h4>
+                      <p class="mt-1 text-xs text-muted">Sedan, Hatchback, Crossover, SUV & Noah/HiAce.</p>
+                    </div>
+                  </label>
+
+                  <label class="cursor-pointer">
+                    <input type="radio" name="vehicleType" value="motorcycle" onchange="onVehicleChange('motorcycle')" class="peer sr-only" />
+                    <div class="p-5 rounded-2xl border-2 border-slate-200 peer-checked:border-teal peer-checked:bg-teal-50/40 hover:border-slate-300 transition-all">
+                      <div class="flex items-center justify-between">
+                        <span class="text-3xl">🏍️</span>
+                        <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-navy text-white">From ৳150</span>
+                      </div>
+                      <h4 class="mt-3 font-heading font-bold text-base text-navy">Motorcycle / Scooter</h4>
+                      <p class="mt-1 text-xs text-muted">Commuter, Sports Bike, Cruiser & Scooter.</p>
+                    </div>
+                  </label>
+                </div>
+
+                <!-- Car Size Tier (Shown only when Car is selected) -->
+                <div id="carSizeSection">
+                  <label class="block text-xs font-bold uppercase tracking-wider text-muted mb-2">Vehicle Body Size</label>
+                  <div class="grid grid-cols-3 gap-2.5">
+                    <label class="cursor-pointer">
+                      <input type="radio" name="carSize" value="standard" checked onchange="recalculate()" class="peer sr-only" />
+                      <div class="p-3 rounded-xl border border-slate-200 peer-checked:border-teal peer-checked:bg-teal-50/50 text-center">
+                        <div class="text-xs font-bold text-navy">Sedan / Hatch</div>
+                        <div class="text-[11px] text-muted mt-0.5">Standard Rate</div>
+                      </div>
+                    </label>
+                    <label class="cursor-pointer">
+                      <input type="radio" name="carSize" value="suv" onchange="recalculate()" class="peer sr-only" />
+                      <div class="p-3 rounded-xl border border-slate-200 peer-checked:border-teal peer-checked:bg-teal-50/50 text-center">
+                        <div class="text-xs font-bold text-navy">SUV / Crossover</div>
+                        <div class="text-[11px] text-teal font-semibold mt-0.5">+৳150</div>
+                      </div>
+                    </label>
+                    <label class="cursor-pointer">
+                      <input type="radio" name="carSize" value="microbus" onchange="recalculate()" class="peer sr-only" />
+                      <div class="p-3 rounded-xl border border-slate-200 peer-checked:border-teal peer-checked:bg-teal-50/50 text-center">
+                        <div class="text-xs font-bold text-navy">Microbus / 7-Seat</div>
+                        <div class="text-[11px] text-teal font-semibold mt-0.5">+৳250</div>
+                      </div>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Brand & Model (Optional)</label>
+                    <input type="text" id="vehicleModel" oninput="updateSummary()" placeholder="e.g., Toyota Premio / Yamaha R15" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-teal" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Registration No. (Optional)</label>
+                    <input type="text" id="vehicleReg" oninput="updateSummary()" placeholder="e.g., Sylhet Metro-Ga 11-2345" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-teal" />
+                  </div>
+                </div>
+
+                <div class="pt-2 flex justify-end">
+                  <button type="button" onclick="goToStep(2)" class="px-6 py-2.5 rounded-xl bg-teal hover:bg-teal-600 text-white font-semibold text-sm transition-colors">
+                    Next: Choose Service →
+                  </button>
+                </div>
+              </div>
+
+              <!-- STEP 2: SERVICE & ADD-ONS -->
+              <div id="wizardStep2" class="wizard-panel hidden space-y-6">
+                <div>
+                  <h3 class="text-lg font-extrabold text-navy">Step 2: Select Wash Package & Add-ons</h3>
+                  <p class="text-sm text-muted">Choose a package tailored for your <span id="step2VehicleLabel" class="font-semibold text-navy">Car</span>.</p>
+                </div>
+
+                <!-- Dynamic Service Packages Container -->
+                <div id="serviceOptionsContainer" class="space-y-3"></div>
+
+                <!-- Optional Add-ons -->
+                <div class="pt-2 border-t border-slate-100">
+                  <label class="block text-xs font-bold uppercase tracking-wider text-muted mb-3">Optional Extras & Add-ons</label>
+                  <div id="addonOptionsContainer" class="grid sm:grid-cols-2 gap-3"></div>
+                </div>
+
+                <div class="pt-2 flex items-center justify-between">
+                  <button type="button" onclick="goToStep(1)" class="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 font-semibold text-sm">
+                    ← Back
+                  </button>
+                  <button type="button" onclick="goToStep(3)" class="px-6 py-2.5 rounded-xl bg-teal hover:bg-teal-600 text-white font-semibold text-sm">
+                    Next: Location →
+                  </button>
+                </div>
+              </div>
+
+              <!-- STEP 3: LOCATION -->
+              <div id="wizardStep3" class="wizard-panel hidden space-y-6">
+                <div>
+                  <h3 class="text-lg font-extrabold text-navy">Step 3: Doorstep Location in Sylhet</h3>
+                  <p class="text-sm text-muted">Where should our mobile wash team arrive?</p>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2.5">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="locationKind" value="Home" checked onchange="updateSummary()" class="peer sr-only" />
+                    <div class="py-2.5 px-3 rounded-xl border border-slate-200 peer-checked:border-teal peer-checked:bg-teal-50/50 text-center text-xs font-bold text-navy">
+                      🏠 Home
+                    </div>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="locationKind" value="Office" onchange="updateSummary()" class="peer sr-only" />
+                    <div class="py-2.5 px-3 rounded-xl border border-slate-200 peer-checked:border-teal peer-checked:bg-teal-50/50 text-center text-xs font-bold text-navy">
+                      🏢 Office
+                    </div>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="locationKind" value="Other" onchange="updateSummary()" class="peer sr-only" />
+                    <div class="py-2.5 px-3 rounded-xl border border-slate-200 peer-checked:border-teal peer-checked:bg-teal-50/50 text-center text-xs font-bold text-navy">
+                      📍 Other
+                    </div>
+                  </label>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Service Area *</label>
+                    <select id="bookingArea" onchange="updateSummary()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium text-navy focus:outline-none focus:ring-2 focus:ring-teal">
+                      <option value="Zindabazar">Zindabazar</option>
+                      <option value="Amberkhana">Amberkhana</option>
+                      <option value="Subid Bazar">Subid Bazar</option>
+                      <option value="Upashahar">Upashahar</option>
+                      <option value="Shibganj">Shibganj</option>
+                      <option value="Tilagarh">Tilagarh</option>
+                      <option value="Mirabazar">Mirabazar</option>
+                      <option value="Kumarpara">Kumarpara</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Water & Power Access</label>
+                    <select id="utilityAccess" onchange="updateSummary()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium text-navy focus:outline-none focus:ring-2 focus:ring-teal">
+                      <option value="Tap & Power Available">Tap & Power Socket Available</option>
+                      <option value="Water Only">Tap Water Only (Bring Generator)</option>
+                      <option value="Self-Contained Van">Need Full Water Tank Van (+৳100)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Full Street Address / House & Road No. *</label>
+                  <textarea id="bookingAddress" rows="2" oninput="updateSummary()" placeholder="e.g., House 14, Block B, Main Road, Upashahar, Sylhet" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-teal"></textarea>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Special Instructions / Landmark (Optional)</label>
+                  <input type="text" id="bookingNotes" placeholder="e.g., Call upon reaching gate, parked in basement" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-teal" />
+                </div>
+
+                <div class="pt-2 flex items-center justify-between">
+                  <button type="button" onclick="goToStep(2)" class="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 font-semibold text-sm">
+                    ← Back
+                  </button>
+                  <button type="button" onclick="goToStep(4)" class="px-6 py-2.5 rounded-xl bg-teal hover:bg-teal-600 text-white font-semibold text-sm">
+                    Next: Date & Time →
+                  </button>
+                </div>
+              </div>
+
+              <!-- STEP 4: SCHEDULE -->
+              <div id="wizardStep4" class="wizard-panel hidden space-y-6">
+                <div>
+                  <h3 class="text-lg font-extrabold text-navy">Step 4: Pick Date & Time Slot</h3>
+                  <p class="text-sm text-muted">Operating hours: Saturday – Thursday, 9:00 AM to 5:00 PM.</p>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1.5">Preferred Date *</label>
+                  <input type="date" id="bookingDate" onchange="updateSummary()" class="w-full sm:w-64 rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium text-navy focus:outline-none focus:ring-2 focus:ring-teal" />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-2">Available 2-Hour Arrival Windows *</label>
+                  <div class="grid sm:grid-cols-2 gap-3">
+                    <label class="cursor-pointer">
+                      <input type="radio" name="timeSlot" value="09:00 AM – 11:00 AM" checked onchange="updateSummary()" class="peer sr-only" />
+                      <div class="p-3.5 rounded-xl border-2 border-slate-200 peer-checked:border-teal peer-checked:bg-teal-50/40 flex items-center justify-between">
+                        <span class="text-sm font-bold text-navy">09:00 AM – 11:00 AM</span>
+                        <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">2 slots left</span>
+                      </div>
+                    </label>
+                    <label class="cursor-pointer">
+                      <input type="radio" name="timeSlot" value="11:00 AM – 01:00 PM" onchange="updateSummary()" class="peer sr-only" />
+                      <div class="p-3.5 rounded-xl border-2 border-slate-200 peer-checked:border-teal peer-checked:bg-teal-50/40 flex items-center justify-between">
+                        <span class="text-sm font-bold text-navy">11:00 AM – 01:00 PM</span>
+                        <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">2 slots left</span>
+                      </div>
+                    </label>
+                    <label class="cursor-pointer">
+                      <input type="radio" name="timeSlot" value="01:00 PM – 03:00 PM" onchange="updateSummary()" class="peer sr-only" />
+                      <div class="p-3.5 rounded-xl border-2 border-slate-200 peer-checked:border-teal peer-checked:bg-teal-50/40 flex items-center justify-between">
+                        <span class="text-sm font-bold text-navy">01:00 PM – 03:00 PM</span>
+                        <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700">1 slot left</span>
+                      </div>
+                    </label>
+                    <label class="cursor-pointer">
+                      <input type="radio" name="timeSlot" value="03:00 PM – 05:00 PM" onchange="updateSummary()" class="peer sr-only" />
+                      <div class="p-3.5 rounded-xl border-2 border-slate-200 peer-checked:border-teal peer-checked:bg-teal-50/40 flex items-center justify-between">
+                        <span class="text-sm font-bold text-navy">03:00 PM – 05:00 PM</span>
+                        <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">2 slots left</span>
+                      </div>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="pt-2 flex items-center justify-between">
+                  <button type="button" onclick="goToStep(3)" class="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 font-semibold text-sm">
+                    ← Back
+                  </button>
+                  <button type="button" onclick="goToStep(5)" class="px-6 py-2.5 rounded-xl bg-teal hover:bg-teal-600 text-white font-semibold text-sm">
+                    Next: Contact & Confirm →
+                  </button>
+                </div>
+              </div>
+
+              <!-- STEP 5: CONTACT & CONFIRM -->
+              <div id="wizardStep5" class="wizard-panel hidden space-y-6">
+                <div>
+                  <h3 class="text-lg font-extrabold text-navy">Step 5: Customer Details & Checkout</h3>
+                  <p class="text-sm text-muted">Enter your contact details to receive booking confirmation.</p>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Full Name *</label>
+                    <input type="text" id="custName" required placeholder="e.g., Tanvir Ahmed" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-teal" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Mobile Number (BD) *</label>
+                    <input type="tel" id="custPhone" required placeholder="e.g., 01711-000000" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-teal" />
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-2">Payment Method</label>
+                  <div class="grid sm:grid-cols-2 gap-3">
+                    <label class="cursor-pointer">
+                      <input type="radio" name="paymentMethod" value="Cash on Delivery (COD)" checked class="peer sr-only" />
+                      <div class="p-3.5 rounded-xl border-2 border-slate-200 peer-checked:border-teal peer-checked:bg-teal-50/40 flex items-center gap-3">
+                        <span class="text-xl">💵</span>
+                        <div>
+                          <div class="text-xs font-bold text-navy">Cash on Delivery (COD)</div>
+                          <div class="text-[11px] text-muted">Pay after wash inspection</div>
+                        </div>
+                      </div>
+                    </label>
+                    <label class="cursor-pointer">
+                      <input type="radio" name="paymentMethod" value="bKash / Nagad on Arrival" class="peer sr-only" />
+                      <div class="p-3.5 rounded-xl border-2 border-slate-200 peer-checked:border-teal peer-checked:bg-teal-50/40 flex items-center gap-3">
+                        <span class="text-xl">📱</span>
+                        <div>
+                          <div class="text-xs font-bold text-navy">bKash / Nagad</div>
+                          <div class="text-[11px] text-muted">Mobile banking upon completion</div>
+                        </div>
+                      </div>
+                    </label>
+                  </div>
+                </div>
+
+                <div id="formAlert" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium"></div>
+
+                <div class="pt-2 flex items-center justify-between">
+                  <button type="button" onclick="goToStep(4)" class="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 font-semibold text-sm">
+                    ← Back
+                  </button>
+                  <button type="submit" class="px-6 py-3 rounded-xl bg-navy hover:bg-navy-700 text-white font-bold text-sm shadow-md transition-colors">
+                    Confirm Booking (<span id="submitBtnTotal">৳500</span>)
+                  </button>
+                </div>
+              </div>
+
+            </form>
+          </div>
+
+          <!-- Right Column: Live Booking Summary Receipt -->
+          <aside class="bg-white rounded-2xl shadow-card border border-slate-200/80 p-6 sticky top-24">
+            <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+              <h3 class="font-heading font-extrabold text-base text-navy">Booking Summary</h3>
+              <span class="text-xs font-bold text-teal bg-teal-50 px-2.5 py-1 rounded-full">BDT (৳)</span>
+            </div>
+
+            <div class="py-4 space-y-3 text-sm border-b border-slate-100">
+              <div class="flex justify-between gap-2">
+                <span class="text-muted">Vehicle</span>
+                <span id="sumVehicle" class="font-semibold text-navy text-right">Car (Sedan / Hatch)</span>
+              </div>
+              <div class="flex justify-between gap-2">
+                <span class="text-muted">Package</span>
+                <span id="sumService" class="font-semibold text-navy text-right">Basic Exterior Wash</span>
+              </div>
+              <div class="flex justify-between gap-2">
+                <span class="text-muted">Duration</span>
+                <span id="sumDuration" class="font-medium text-slate-700 text-right">~45 mins</span>
+              </div>
+              <div class="flex justify-between gap-2">
+                <span class="text-muted">Area</span>
+                <span id="sumArea" class="font-medium text-slate-700 text-right">Zindabazar, Sylhet</span>
+              </div>
+              <div class="flex justify-between gap-2">
+                <span class="text-muted">Schedule</span>
+                <span id="sumSchedule" class="font-medium text-slate-700 text-right">Tomorrow · 09:00 AM</span>
+              </div>
+            </div>
+
+            <!-- Line Items Breakdown -->
+            <div id="sumLineItems" class="py-4 space-y-2 text-xs border-b border-slate-100"></div>
+
+            <div class="pt-4 flex items-baseline justify-between">
+              <div>
+                <span class="text-sm font-bold text-navy">Total Payable</span>
+                <p class="text-[11px] text-muted">VAT & doorstep visit included</p>
+              </div>
+              <span id="sumTotal" class="font-heading text-2xl font-extrabold text-teal">৳500</span>
+            </div>
+          </aside>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SERVICES & BDT PRICING CATALOG ==================== -->
+    <section id="services" class="py-12 sm:py-16 bg-white border-y border-slate-200/70">
+      <div class="container-x">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-teal">Transparent Rates</p>
+            <h2 class="mt-1 text-2xl sm:text-3xl font-extrabold text-navy">Wash Packages in BDT (৳)</h2>
+          </div>
+          <div class="inline-flex rounded-xl bg-slate-100 p-1 self-start">
+            <button type="button" onclick="filterCatalog('all')" id="catTabAll" class="cat-tab px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-navy shadow-sm">All Packages</button>
+            <button type="button" onclick="filterCatalog('car')" id="catTabCar" class="cat-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold text-muted hover:text-navy">Car</button>
+            <button type="button" onclick="filterCatalog('motorcycle')" id="catTabBike" class="cat-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold text-muted hover:text-navy">Motorcycle</button>
+          </div>
+        </div>
+
+        <div id="catalogGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- ==================== HOW IT WORKS & AREAS ==================== -->
+    <section id="how-it-works" class="py-12 sm:py-16">
+      <div class="container-x">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <p class="text-xs font-bold uppercase tracking-widest text-teal">Simple 3-Step Process</p>
+          <h2 class="mt-1 text-2xl sm:text-3xl font-extrabold text-navy">How Wash2You Works</h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-card">
+            <span class="inline-block text-xs font-extrabold px-2.5 py-1 rounded-lg bg-teal-50 text-teal">STEP 01</span>
+            <h3 class="mt-3 text-lg font-extrabold text-navy">Choose Your Service</h3>
+            <p class="mt-2 text-sm text-muted leading-relaxed">Select Car or Motorcycle, pick an exterior or full deep-clean package, and view upfront BDT pricing.</p>
+          </div>
+          <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-card">
+            <span class="inline-block text-xs font-extrabold px-2.5 py-1 rounded-lg bg-teal-50 text-teal">STEP 02</span>
+            <h3 class="mt-3 text-lg font-extrabold text-navy">Schedule Your Wash</h3>
+            <p class="mt-2 text-sm text-muted leading-relaxed">Pick any 2-hour arrival window from 9:00 AM to 5:00 PM at your home or office in Sylhet.</p>
+          </div>
+          <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-card">
+            <span class="inline-block text-xs font-extrabold px-2.5 py-1 rounded-lg bg-teal-50 text-teal">STEP 03</span>
+            <h3 class="mt-3 text-lg font-extrabold text-navy">Relax, We Come to You</h3>
+            <p class="mt-2 text-sm text-muted leading-relaxed">Our trained cleaners arrive equipped and complete the wash while you stay comfortable indoors.</p>
+          </div>
+        </div>
+
+        <div id="areas" class="mt-12 bg-navy rounded-2xl p-6 sm:p-8 text-white flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-teal">Active Coverage</span>
+            <h3 class="mt-1 text-xl font-extrabold">Serving Key Neighborhoods Across Sylhet</h3>
+            <p class="mt-1.5 text-sm text-slate-300">Zindabazar · Amberkhana · Subid Bazar · Upashahar · Shibganj · Tilagarh · Mirabazar · Kumarpara</p>
+          </div>
+          <a href="#booking-wizard" class="shrink-0 px-5 py-3 rounded-xl bg-teal hover:bg-teal-600 text-white font-semibold text-sm transition-colors">
+            Schedule Doorstep Wash
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== ADMIN DEMO PANEL VIEW ==================== -->
+  <section id="adminView" class="hidden py-8 sm:py-12 min-h-[80vh]">
+    <div class="container-x">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-200">
+        <div>
+          <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">
+            ADMIN DEMO MODE · PASSWORD VERIFIED
+          </div>
+          <h1 class="mt-1.5 text-2xl sm:text-3xl font-extrabold text-navy">Wash2You Operations Dashboard</h1>
+          <p class="text-sm text-muted">Manage doorstep bookings, update status, and adjust BDT service pricing.</p>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <button onclick="resetDemoData()" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700">
+            Reset Sample Data
+          </button>
+          <button onclick="logoutAdmin()" class="px-4 py-2 rounded-xl bg-navy hover:bg-navy-700 text-white text-xs font-semibold">
+            Exit Admin Panel
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 my-6">
+        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-card">
+          <span class="text-xs font-semibold text-muted">Total Bookings</span>
+          <div id="kpiTotalBookings" class="mt-1 text-2xl font-extrabold text-navy">0</div>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-card">
+          <span class="text-xs font-semibold text-muted">Pending / Active</span>
+          <div id="kpiActiveBookings" class="mt-1 text-2xl font-extrabold text-teal">0</div>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-card">
+          <span class="text-xs font-semibold text-muted">Gross Revenue (BDT)</span>
+          <div id="kpiRevenue" class="mt-1 text-2xl font-extrabold text-navy">৳0</div>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-card">
+          <span class="text-xs font-semibold text-muted">Active Services</span>
+          <div id="kpiActiveServices" class="mt-1 text-2xl font-extrabold text-emerald-600">0</div>
+        </div>
+      </div>
+
+      <!-- Admin Tabs -->
+      <div class="flex gap-2 mb-6">
+        <button onclick="switchAdminTab('bookings')" id="admTabBookings" class="px-4 py-2 rounded-xl text-sm font-bold bg-navy text-white">
+          Bookings Queue
+        </button>
+        <button onclick="switchAdminTab('services')" id="admTabServices" class="px-4 py-2 rounded-xl text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50">
+          Services & BDT Pricing
+        </button>
+      </div>
+
+      <!-- Admin Tab 1: Bookings Table -->
+      <div id="adminBookingsPanel" class="bg-white rounded-2xl border border-slate-200/80 shadow-card overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-muted">
+                <th class="py-3.5 px-4">Ref ID</th>
+                <th class="py-3.5 px-4">Customer</th>
+                <th class="py-3.5 px-4">Vehicle & Service</th>
+                <th class="py-3.5 px-4">Location & Slot</th>
+                <th class="py-3.5 px-4">Amount (BDT)</th>
+                <th class="py-3.5 px-4">Status</th>
+                <th class="py-3.5 px-4 text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="adminBookingsTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Admin Tab 2: Service Pricing Manager -->
+      <div id="adminServicesPanel" class="hidden bg-white rounded-2xl border border-slate-200/80 shadow-card p-6">
+        <div class="mb-4">
+          <h3 class="text-base font-extrabold text-navy">Service Catalog & BDT Rate Editor</h3>
+          <p class="text-xs text-muted">Changes immediately update the customer booking wizard in this browser session.</p>
+        </div>
+        <div id="adminServicesList" class="divide-y divide-slate-100"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-8 text-sm text-muted">
+    <div class="container-x flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2">
+        <span class="font-heading font-extrabold text-navy">Wash<span class="text-teal">2</span>You</span>
+        <span>· Doorstep Car & Bike Cleaning, Sylhet, Bangladesh</span>
+      </div>
+      <div class="flex items-center gap-5">
+        <a href="#booking-wizard" onclick="switchView('storefront')" class="hover:text-teal">Book Wash</a>
+        <a href="#services" onclick="switchView('storefront')" class="hover:text-teal">Pricing (BDT)</a>
+        <button onclick="openAdminModal()" class="text-navy font-semibold hover:text-teal">Admin Panel</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== ADMIN PASSWORD MODAL ==================== -->
+  <div id="adminModal" class="hidden fixed inset-0 z-50 bg-navy/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-slate-100">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-lg font-extrabold text-navy">Admin Demo Access</h3>
+        <button onclick="closeAdminModal()" class="text-slate-400 hover:text-slate-600 text-xl leading-none">&times;</button>
+      </div>
+      <p class="text-xs text-muted mb-4">Enter the demo password (<code class="bg-slate-100 px-1.5 py-0.5 rounded text-navy font-bold">122333</code>) to open the Wash2You admin dashboard.</p>
+      <form onsubmit="verifyAdminPassword(event)" class="space-y-4">
+        <div>
+          <input type="password" id="adminPassInput" placeholder="Enter password" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-teal" />
+          <p id="adminPassError" class="hidden mt-1.5 text-xs text-rose-600 font-semibold">Incorrect password. Hint: 122333</p>
+        </div>
+        <div class="flex justify-end gap-2">
+          <button type="button" onclick="closeAdminModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-navy hover:bg-navy-700 text-white text-xs font-bold">Unlock Dashboard</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== BOOKING CONFIRMATION RECEIPT MODAL ==================== -->
+  <div id="receiptModal" class="hidden fixed inset-0 z-50 bg-navy/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-slate-100 text-center">
+      <div class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto text-2xl font-bold">✓</div>
+      <span class="inline-block mt-3 text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-teal-50 text-teal">Booking Received</span>
+      <h3 class="mt-2 text-xl font-extrabold text-navy">Your Wash is Scheduled!</h3>
+      <p class="mt-1 text-xs text-muted">Reference ID: <strong id="receiptRefId" class="text-navy font-mono">W2Y-1042</strong></p>
+
+      <div id="receiptDetails" class="mt-4 bg-slate-50 rounded-xl p-4 text-left text-xs space-y-2 border border-slate-200/70"></div>
+
+      <div class="mt-5 flex flex-col sm:flex-row gap-2.5">
+        <button onclick="closeReceiptModal()" class="flex-1 py-2.5 px-4 rounded-xl border border-slate-200 text-xs font-bold text-navy hover:bg-slate-50">
+          Done
+        </button>
+        <button onclick="viewInAdminFromReceipt()" class="flex-1 py-2.5 px-4 rounded-xl bg-teal hover:bg-teal-600 text-white text-xs font-bold">
+          Inspect in Admin Panel
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==================== DEFAULT CATALOG & SEED DATA (BDT ৳) ====================
+    const DEFAULT_SERVICES = [
+      {
+        id: 'basic-exterior-wash',
+        vehicleType: 'car',
+        name: 'Basic Exterior Wash',
+        price: 500,
+        duration: 45,
+        active: true,
+        description: 'Complete exterior snow-foam wash, wheel & tyre clean, exterior glass, and microfiber dry.',
+        features: ['Exterior foam wash', 'Wheel and tyre clean', 'Exterior glass', 'Dry and wipe']
+      },
+      {
+        id: 'interior-cleaning',
+        vehicleType: 'car',
+        name: 'Interior Deep Cleaning',
+        price: 750,
+        duration: 60,
+        active: true,
+        description: 'Thorough cabin vacuuming, dashboard & console conditioning, door panels, and interior glass.',
+        features: ['Interior vacuuming', 'Dashboard & trim polish', 'Interior glass', 'Floor mat wash']
+      },
+      {
+        id: 'premium-full-cleaning',
+        vehicleType: 'car',
+        name: 'Premium Full Car Detailing',
+        price: 1200,
+        duration: 120,
+        active: true,
+        description: 'Complete inside-out restoration with exterior foam wax, seat shampooing, and engine bay wipe.',
+        features: ['Full exterior foam & wax', 'Seat & carpet deep clean', 'Dashboard conditioning', 'Tyre dressing & glass']
+      },
+      {
+        id: 'basic-motorcycle-wash',
+        vehicleType: 'motorcycle',
+        name: 'Basic Motorcycle Wash',
+        price: 150,
+        duration: 30,
+        active: true,
+        description: 'Quick, safe pressure wash, chain & wheel rinse, and hand microfiber dry for your bike.',
+        features: ['Exterior foam wash', 'Chain and wheel rinse', 'Dry and wipe']
+      },
+      {
+        id: 'premium-motorcycle-cleaning',
+        vehicleType: 'motorcycle',
+        name: 'Premium Motorcycle Detailing',
+        price: 300,
+        duration: 60,
+        active: true,
+        description: 'Detailed degreasing, chain clean & lube, tank polish, and matte/gloss fairing protection.',
+        features: ['Foam wash & degreaser', 'Chain clean & lubrication', 'Body polish & wax', 'Alloy & engine detailing']
+      }
+    ];
+
+    const ADDONS = [
+      { id: 'addon-wax', name: 'Carnauba Liquid Wax Coat', price: 200, vehicles: ['car', 'motorcycle'] },
+      { id: 'addon-engine', name: 'Engine Bay Degrease & Dress', price: 250, vehicles: ['car'] },
+      { id: 'addon-ac', name: 'AC Vent Steam Sanitization', price: 200, vehicles: ['car'] },
+      { id: 'addon-chain', name: 'Chain Lube & Helmet Visor Clean', price: 100, vehicles: ['motorcycle'] }
+    ];
+
+    const SAMPLE_BOOKINGS = [
+      {
+        id: 'W2Y-1001',
+        customerName: 'Mahmudul Hasan',
+        customerPhone: '01712-345678',
+        vehicleType: 'car',
+        vehicleDetail: 'Toyota Corolla Axio (Sedan)',
+        serviceName: 'Basic Exterior Wash',
+        addons: ['Carnauba Liquid Wax Coat'],
+        area: 'Upashahar',
+        address: 'House 22, Road 4, Block C, Upashahar',
+        date: new Date().toISOString().split('T')[0],
+        slot: '11:00 AM – 01:00 PM',
+        payment: 'Cash on Delivery (COD)',
+        total: 700,
+        status: 'confirmed'
+      },
+      {
+        id: 'W2Y-1002',
+        customerName: 'Nusrat Jahan',
+        customerPhone: '01819-987654',
+        vehicleType: 'car',
+        vehicleDetail: 'Honda Vezel (SUV / Crossover)',
+        serviceName: 'Premium Full Car Detailing',
+        addons: [],
+        area: 'Amberkhana',
+        address: 'Flat 4B, Green View Apt, Amberkhana',
+        date: new Date().toISOString().split('T')[0],
+        slot: '01:00 PM – 03:00 PM',
+        payment: 'bKash / Nagad on Arrival',
+        total: 1350,
+        status: 'in_progress'
+      },
+      {
+        id: 'W2Y-1003',
+        customerName: 'Rafiul Islam',
+        customerPhone: '01609-347600',
+        vehicleType: 'motorcycle',
+        vehicleDetail: 'Yamaha MT-15',
+        serviceName: 'Basic Motorcycle Wash',
+        addons: ['Chain Lube & Helmet Visor Clean'],
+        area: 'Zindabazar',
+        address: 'West Zindabazar, Near City Centre',
+        date: new Date().toISOString().split('T')[0],
+        slot: '03:00 PM – 05:00 PM',
+        payment: 'Cash on Delivery (COD)',
+        total: 250,
+        status: 'pending'
+      }
+    ];
+
+    // ==================== STATE MANAGEMENT ====================
+    let services = JSON.parse(localStorage.getItem('w2y_services_bdt')) || JSON.parse(JSON.stringify(DEFAULT_SERVICES));
+    let bookings = JSON.parse(localStorage.getItem('w2y_bookings_bdt')) || JSON.parse(JSON.stringify(SAMPLE_BOOKINGS));
+    let selectedVehicle = 'car';
+    let selectedServiceId = 'basic-exterior-wash';
+    let selectedAddonIds = [];
+    let isAdminAuthenticated = sessionStorage.getItem('w2y_admin_auth') === 'true';
+
+    const formatBDT = (amount) => '৳' + Number(amount).toLocaleString('en-BD');
+
+    function saveState() {
+      localStorage.setItem('w2y_services_bdt', JSON.stringify(services));
+      localStorage.setItem('w2y_bookings_bdt', JSON.stringify(bookings));
+    }
+
+    // ==================== INITIALIZATION ====================
+    document.addEventListener('DOMContentLoaded', () => {
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      const isoDate = tomorrow.toISOString().split('T')[0];
+      document.getElementById('quickDateInput').value = isoDate;
+      document.getElementById('bookingDate').value = isoDate;
+
+      renderServiceOptions();
+      renderAddonOptions();
+      renderCatalog('all');
+      updateSummary();
+
+      if (isAdminAuthenticated) {
+        document.getElementById('adminNavLabel').textContent = 'Admin Open';
+      }
+    });
+
+    // ==================== WIZARD NAVIGATION ====================
+    function goToStep(stepNum) {
+      document.querySelectorAll('.wizard-panel').forEach(el => el.classList.add('hidden'));
+      document.getElementById('wizardStep' + stepNum).classList.remove('hidden');
+
+      document.querySelectorAll('.step-tab').forEach(tab => {
+        const s = Number(tab.dataset.step);
+        const badge = tab.querySelector('.step-badge');
+        const bar = tab.querySelector('.step-bar');
+        if (s <= stepNum) {
+          badge.classList.remove('bg-slate-200', 'text-slate-600');
+          badge.classList.add('bg-teal', 'text-white');
+          bar.classList.remove('bg-slate-200');
+          bar.classList.add('bg-teal');
+        } else {
+          badge.classList.add('bg-slate-200', 'text-slate-600');
+          badge.classList.remove('bg-teal', 'text-white');
+          bar.classList.add('bg-slate-200');
+          bar.classList.remove('bg-teal');
+        }
+      });
+    }
+
+    function scrollToWizard() {
+      document.getElementById('booking-wizard').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // ==================== QUICK HERO SYNC ====================
+    function quickSelectVehicle(type) {
+      document.querySelectorAll('.quick-veh-btn').forEach(btn => {
+        btn.classList.remove('border-teal', 'bg-teal-50/60', 'text-navy');
+        btn.classList.add('border-slate-200', 'text-slate-700');
+      });
+      const activeBtn = type === 'car' ? document.getElementById('quickBtnCar') : document.getElementById('quickBtnBike');
+      activeBtn.classList.add('border-teal', 'bg-teal-50/60', 'text-navy');
+      activeBtn.classList.remove('border-slate-200', 'text-slate-700');
+
+      const radio = document.querySelector(`input[name="vehicleType"][value="${type}"]`);
+      if (radio) radio.checked = true;
+      onVehicleChange(type);
+    }
+
+    function syncAreaFromQuick(val) {
+      document.getElementById('bookingArea').value = val;
+      updateSummary();
+    }
+
+    function syncDateFromQuick(val) {
+      document.getElementById('bookingDate').value = val;
+      updateSummary();
+    }
+
+    // ==================== VEHICLE, SERVICE & ADDON LOGIC ====================
+    function onVehicleChange(type) {
+      selectedVehicle = type;
+      selectedAddonIds = [];
+      document.getElementById('carSizeSection').style.display = type === 'car' ? 'block' : 'none';
+      document.getElementById('step2VehicleLabel').textContent = type === 'car' ? 'Car' : 'Motorcycle';
+
+      const available = services.filter(s => s.vehicleType === type && s.active);
+      if (available.length > 0) {
+        selectedServiceId = available[0].id;
+      }
+      renderServiceOptions();
+      renderAddonOptions();
+      updateSummary();
+    }
+
+    function renderServiceOptions() {
+      const container = document.getElementById('serviceOptionsContainer');
+      const filtered = services.filter(s => s.vehicleType === selectedVehicle && s.active);
+
+      container.innerHTML = filtered.map(srv => {
+        const checked = srv.id === selectedServiceId ? 'checked' : '';
+        return `
+          <label class="block cursor-pointer">
+            <input type="radio" name="servicePackage" value="${srv.id}" ${checked} onchange="selectService('${srv.id}')" class="peer sr-only" />
+            <div class="p-4 rounded-2xl border-2 border-slate-200 peer-checked:border-teal peer-checked:bg-teal-50/40 hover:border-slate-300 transition-all">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <h4 class="font-heading font-bold text-base text-navy">${srv.name}</h4>
+                  <p class="text-xs text-muted mt-0.5">${srv.description}</p>
+                </div>
+                <div class="text-right shrink-0">
+                  <div class="font-heading font-extrabold text-lg text-teal">${formatBDT(srv.price)}</div>
+                  <div class="text-[11px] text-muted">${srv.duration} mins</div>
+                </div>
+              </div>
+              <div class="mt-3 flex flex-wrap gap-1.5">
+                ${srv.features.map(f => `<span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-slate-100 text-slate-700">✓ ${f}</span>`).join('')}
+              </div>
+            </div>
+          </label>
+        `;
+      }).join('');
+    }
+
+    function renderAddonOptions() {
+      const container = document.getElementById('addonOptionsContainer');
+      const filtered = ADDONS.filter(a => a.vehicles.includes(selectedVehicle));
+
+      container.innerHTML = filtered.map(addon => {
+        const checked = selectedAddonIds.includes(addon.id) ? 'checked' : '';
+        return `
+          <label class="cursor-pointer">
+            <input type="checkbox" value="${addon.id}" ${checked} onchange="toggleAddon('${addon.id}')" class="peer sr-only" />
+            <div class="p-3 rounded-xl border border-slate-200 peer-checked:border-teal peer-checked:bg-teal-50/40 flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold text-navy">${addon.name}</span>
+              <span class="text-xs font-bold text-teal shrink-0">+${formatBDT(addon.price)}</span>
+            </div>
+          </label>
+        `;
+      }).join('');
+    }
+
+    function selectService(id) {
+      selectedServiceId = id;
+      updateSummary();
+    }
+
+    function toggleAddon(id) {
+      if (selectedAddonIds.includes(id)) {
+        selectedAddonIds = selectedAddonIds.filter(item => item !== id);
+      } else {
+        selectedAddonIds.push(id);
+      }
+      updateSummary();
+    }
+
+    function recalculate() {
+      updateSummary();
+    }
+
+    function calculatePricing() {
+      const srv = services.find(s => s.id === selectedServiceId) || services[0];
+      let total = srv.price;
+      const items = [{ label: srv.name, amount: srv.price }];
+
+      if (selectedVehicle === 'car') {
+        const size = document.querySelector('input[name="carSize"]:checked')?.value || 'standard';
+        if (size === 'suv') {
+          total += 150;
+          items.push({ label: 'SUV / Crossover Size Surcharge', amount: 150 });
+        } else if (size === 'microbus') {
+          total += 250;
+          items.push({ label: 'Microbus / 7-Seater Surcharge', amount: 250 });
+        }
+      }
+
+      selectedAddonIds.forEach(aid => {
+        const addon = ADDONS.find(a => a.id === aid);
+        if (addon) {
+          total += addon.price;
+          items.push({ label: addon.name, amount: addon.price });
+        }
+      });
+
+      const utility = document.getElementById('utilityAccess')?.value || '';
+      if (utility.includes('Self-Contained Van')) {
+        total += 100;
+        items.push({ label: 'Self-Contained Water Tank Van', amount: 100 });
+      }
+
+      return { srv, total, items };
+    }
+
+    function updateSummary() {
+      const { srv, total, items } = calculatePricing();
+      const sizeVal = document.querySelector('input[name="carSize"]:checked')?.value || 'standard';
+      const sizeMap = { standard: 'Sedan / Hatch', suv: 'SUV / Crossover', microbus: 'Microbus' };
+      const model = document.getElementById('vehicleModel')?.value.trim();
+
+      const vehLabel = selectedVehicle === 'car'
+        ? `Car (${sizeMap[sizeVal]})${model ? ' · ' + model : ''}`
+        : `Motorcycle${model ? ' · ' + model : ''}`;
+
+      const area = document.getElementById('bookingArea')?.value || 'Zindabazar';
+      const date = document.getElementById('bookingDate')?.value || '';
+      const slot = document.querySelector('input[name="timeSlot"]:checked')?.value || '09:00 AM – 11:00 AM';
+
+      document.getElementById('sumVehicle').textContent = vehLabel;
+      document.getElementById('sumService').textContent = srv.name;
+      document.getElementById('sumDuration').textContent = `~${srv.duration} mins`;
+      document.getElementById('sumArea').textContent = `${area}, Sylhet`;
+      document.getElementById('sumSchedule').textContent = `${date} · ${slot.split('–')[0].trim()}`;
+
+      document.getElementById('sumLineItems').innerHTML = items.map(i => `
+        <div class="flex justify-between text-slate-600">
+          <span>${i.label}</span>
+          <span class="font-semibold text-navy">${formatBDT(i.amount)}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('sumTotal').textContent = formatBDT(total);
+      document.getElementById('submitBtnTotal').textContent = formatBDT(total);
+    }
+
+    // ==================== SUBMIT BOOKING ====================
+    function submitBooking(e) {
+      e.preventDefault();
+      const name = document.getElementById('custName').value.trim();
+      const phone = document.getElementById('custPhone').value.trim();
+      const address = document.getElementById('bookingAddress').value.trim();
+      const alertBox = document.getElementById('formAlert');
+
+      if (!name || !phone) {
+        alertBox.textContent = 'Please enter your full name and mobile number.';
+        alertBox.classList.remove('hidden');
+        return;
+      }
+      if (!address) {
+        alertBox.textContent = 'Please enter your street address in Step 3 so our team can reach you.';
+        alertBox.classList.remove('hidden');
+        goToStep(3);
+        return;
+      }
+      alertBox.classList.add('hidden');
+
+      const { srv, total } = calculatePricing();
+      const area = document.getElementById('bookingArea').value;
+      const date = document.getElementById('bookingDate').value;
+      const slot = document.querySelector('input[name="timeSlot"]:checked')?.value || '09:00 AM – 11:00 AM';
+      const payment = document.querySelector('input[name="paymentMethod"]:checked')?.value || 'Cash on Delivery (COD)';
+      const model = document.getElementById('vehicleModel').value.trim();
+      const reg = document.getElementById('vehicleReg').value.trim();
+      const addonNames = selectedAddonIds.map(id => ADDONS.find(a => a.id === id)?.name).filter(Boolean);
+
+      const newBooking = {
+        id: 'W2Y-' + Math.floor(1004 + Math.random() * 8995),
+        customerName: name,
+        customerPhone: phone,
+        vehicleType: selectedVehicle,
+        vehicleDetail: `${selectedVehicle === 'car' ? 'Car' : 'Motorcycle'}${model ? ' · ' + model : ''}${reg ? ' (' + reg + ')' : ''}`,
+        serviceName: srv.name,
+        addons: addonNames,
+        area: area,
+        address: address,
+        date: date,
+        slot: slot,
+        payment: payment,
+        total: total,
+        status: 'pending'
+      };
+
+      bookings.unshift(newBooking);
+      saveState();
+
+      document.getElementById('receiptRefId').textContent = newBooking.id;
+      document.getElementById('receiptDetails').innerHTML = `
+        <div class="flex justify-between"><span class="text-muted">Customer:</span><strong class="text-navy">${newBooking.customerName} (${newBooking.customerPhone})</strong></div>
+        <div class="flex justify-between"><span class="text-muted">Service:</span><strong class="text-navy">${newBooking.serviceName}</strong></div>
+        <div class="flex justify-between"><span class="text-muted">Location:</span><strong class="text-navy">${newBooking.area}, Sylhet</strong></div>
+        <div class="flex justify-between"><span class="text-muted">When:</span><strong class="text-navy">${newBooking.date} · ${newBooking.slot}</strong></div>
+        <div class="flex justify-between pt-2 border-t border-slate-200"><span class="text-muted">Total Payable:</span><strong class="text-teal text-sm">${formatBDT(newBooking.total)}</strong></div>
+      `;
+      document.getElementById('receiptModal').classList.remove('hidden');
+    }
+
+    function closeReceiptModal() {
+      document.getElementById('receiptModal').classList.add('hidden');
+      goToStep(1);
+    }
+
+    function viewInAdminFromReceipt() {
+      document.getElementById('receiptModal').classList.add('hidden');
+      if (isAdminAuthenticated) {
+        switchView('admin');
+      } else {
+        openAdminModal();
+      }
+    }
+
+    // ==================== CATALOG SECTION ====================
+    function renderCatalog(filter) {
+      const grid = document.getElementById('catalogGrid');
+      const list = services.filter(s => s.active && (filter === 'all' || s.vehicleType === filter));
+
+      grid.innerHTML = list.map(s => `
+        <div class="bg-surface rounded-2xl p-6 border border-slate-200/80 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full ${s.vehicleType === 'car' ? 'bg-navy text-white' : 'bg-teal text-white'}">
+                ${s.vehicleType}
+              </span>
+              <span class="text-xs font-medium text-muted">${s.duration} mins</span>
+            </div>
+            <h3 class="mt-3 text-lg font-extrabold text-navy">${s.name}</h3>
+            <p class="mt-1.5 text-xs text-muted leading-relaxed">${s.description}</p>
+            <ul class="mt-4 space-y-1.5 text-xs text-slate-700">
+              ${s.features.map(f => `<li class="flex items-center gap-2"><span class="text-teal font-bold">✓</span> ${f}</li>`).join('')}
+            </ul>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-200/80 flex items-center justify-between">
+            <div>
+              <span class="text-[11px] text-muted block">Starting at</span>
+              <span class="font-heading text-xl font-extrabold text-navy">${formatBDT(s.price)}</span>
+            </div>
+            <button onclick="bookSpecificService('${s.vehicleType}', '${s.id}')" class="px-4 py-2 rounded-xl bg-teal hover:bg-teal-600 text-white text-xs font-bold transition-colors">
+              Book Package
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterCatalog(filter) {
+      document.querySelectorAll('.cat-tab').forEach(btn => {
+        btn.classList.remove('bg-white', 'text-navy', 'shadow-sm', 'font-bold');
+        btn.classList.add('text-muted', 'font-semibold');
+      });
+      const activeId = filter === 'all' ? 'catTabAll' : filter === 'car' ? 'catTabCar' : 'catTabBike';
+      const el = document.getElementById(activeId);
+      el.classList.add('bg-white', 'text-navy', 'shadow-sm', 'font-bold');
+      el.classList.remove('text-muted', 'font-semibold');
+      renderCatalog(filter);
+    }
+
+    function bookSpecificService(vehicleType, serviceId) {
+      const radio = document.querySelector(`input[name="vehicleType"][value="${vehicleType}"]`);
+      if (radio) radio.checked = true;
+      onVehicleChange(vehicleType);
+      selectedServiceId = serviceId;
+      renderServiceOptions();
+      updateSummary();
+      goToStep(2);
+      scrollToWizard();
+    }
+
+    // ==================== ADMIN AUTH & DASHBOARD ====================
+    function openAdminModal() {
+      if (isAdminAuthenticated) {
+        switchView('admin');
+        return;
+      }
+      document.getElementById('adminPassInput').value = '';
+      document.getElementById('adminPassError').classList.add('hidden');
+      document.getElementById('adminModal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('adminPassInput').focus(), 50);
+    }
+
+    function closeAdminModal() {
+      document.getElementById('adminModal').classList.add('hidden');
+    }
+
+    function verifyAdminPassword(e) {
+      e.preventDefault();
+      const val = document.getElementById('adminPassInput').value.trim();
+      if (val === '122333') {
+        isAdminAuthenticated = true;
+        sessionStorage.setItem('w2y_admin_auth', 'true');
+        document.getElementById('adminNavLabel').textContent = 'Admin Open';
+        closeAdminModal();
+        switchView('admin');
+      } else {
+        document.getElementById('adminPassError').classList.remove('hidden');
+      }
+    }
+
+    function logoutAdmin() {
+      isAdminAuthenticated = false;
+      sessionStorage.removeItem('w2y_admin_auth');
+      document.getElementById('adminNavLabel').textContent = 'Admin Demo';
+      switchView('storefront');
+    }
+
+    function switchView(view) {
+      if (view === 'admin') {
+        document.getElementById('storefrontView').classList.add('hidden');
+        document.getElementById('adminView').classList.remove('hidden');
+        renderAdminDashboard();
+      } else {
+        document.getElementById('adminView').classList.add('hidden');
+        document.getElementById('storefrontView').classList.remove('hidden');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchAdminTab(tab) {
+      if (tab === 'bookings') {
+        document.getElementById('adminBookingsPanel').classList.remove('hidden');
+        document.getElementById('adminServicesPanel').classList.add('hidden');
+        document.getElementById('admTabBookings').className = 'px-4 py-2 rounded-xl text-sm font-bold bg-navy text-white';
+        document.getElementById('admTabServices').className = 'px-4 py-2 rounded-xl text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50';
+      } else {
+        document.getElementById('adminBookingsPanel').classList.add('hidden');
+        document.getElementById('adminServicesPanel').classList.remove('hidden');
+        document.getElementById('admTabServices').className = 'px-4 py-2 rounded-xl text-sm font-bold bg-navy text-white';
+        document.getElementById('admTabBookings').className = 'px-4 py-2 rounded-xl text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50';
+      }
+    }
+
+    function renderAdminDashboard() {
+      const totalRev = bookings.filter(b => b.status !== 'cancelled').reduce((acc, b) => acc + Number(b.total), 0);
+      const activeCount = bookings.filter(b => ['pending', 'confirmed', 'in_progress'].includes(b.status)).length;
+      const activeSrvs = services.filter(s => s.active).length;
+
+      document.getElementById('kpiTotalBookings').textContent = bookings.length;
+      document.getElementById('kpiActiveBookings').textContent = activeCount;
+      document.getElementById('kpiRevenue').textContent = formatBDT(totalRev);
+      document.getElementById('kpiActiveServices').textContent = activeSrvs;
+
+      const statusBadge = {
+        pending: 'bg-amber-50 text-amber-800 border-amber-200',
+        confirmed: 'bg-sky-50 text-sky-800 border-sky-200',
+        in_progress: 'bg-teal-50 text-teal-800 border-teal-200',
+        completed: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+        cancelled: 'bg-slate-100 text-slate-600 border-slate-200'
+      };
+
+      const tbody = document.getElementById('adminBookingsTableBody');
+      tbody.innerHTML = bookings.map((b, idx) => `
+        <tr class="hover:bg-slate-50/70">
+          <td class="py-3.5 px-4 font-mono text-xs font-bold text-navy">${b.id}</td>
+          <td class="py-3.5 px-4">
+            <div class="font-bold text-navy text-xs">${b.customerName}</div>
+            <div class="text-[11px] text-muted">${b.customerPhone}</div>
+          </td>
+          <td class="py-3.5 px-4">
+            <div class="font-semibold text-navy text-xs">${b.serviceName}</div>
+            <div class="text-[11px] text-muted">${b.vehicleDetail}</div>
+          </td>
+          <td class="py-3.5 px-4">
+            <div class="font-semibold text-slate-700 text-xs">${b.area}</div>
+            <div class="text-[11px] text-muted">${b.date} · ${b.slot.split('–')[0].trim()}</div>
+          </td>
+          <td class="py-3.5 px-4 font-heading font-bold text-navy text-xs">${formatBDT(b.total)}</td>
+          <td class="py-3.5 px-4">
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${statusBadge[b.status] || statusBadge.pending}">
+              ${b.status.replace('_', ' ').toUpperCase()}
+            </span>
+          </td>
+          <td class="py-3.5 px-4 text-right">
+            <select onchange="updateBookingStatus(${idx}, this.value)" class="rounded-lg border border-slate-300 px-2 py-1 text-xs font-medium text-navy bg-white">
+              <option value="pending" ${b.status === 'pending' ? 'selected' : ''}>Pending</option>
+              <option value="confirmed" ${b.status === 'confirmed' ? 'selected' : ''}>Confirmed</option>
+              <option value="in_progress" ${b.status === 'in_progress' ? 'selected' : ''}>In Progress</option>
+              <option value="completed" ${b.status === 'completed' ? 'selected' : ''}>Completed</option>
+              <option value="cancelled" ${b.status === 'cancelled' ? 'selected' : ''}>Cancelled</option>
+            </select>
+          </td>
+        </tr>
+      `).join('');
+
+      const srvList = document.getElementById('adminServicesList');
+      srvList.innerHTML = services.map((s, idx) => `
+        <div class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-slate-100 text-navy">${s.vehicleType}</span>
+              <h4 class="font-bold text-sm text-navy">${s.name}</h4>
+            </div>
+            <p class="text-xs text-muted mt-0.5">${s.description}</p>
+          </div>
+          <div class="flex items-center gap-3 shrink-0">
+            <div class="flex items-center gap-1.5">
+              <span class="text-xs font-bold text-muted">৳</span>
+              <input type="number" value="${s.price}" onchange="updateServicePrice(${idx}, this.value)" class="w-24 rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-bold text-navy" />
+            </div>
+            <button onclick="toggleServiceActive(${idx})" class="px-3 py-1.5 rounded-lg text-xs font-bold ${s.active ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-slate-100 text-slate-600 border border-slate-200'}">
+              ${s.active ? 'Active' : 'Hidden'}
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function updateBookingStatus(idx, newStatus) {
+      bookings[idx].status = newStatus;
+      saveState();
+      renderAdminDashboard();
+    }
+
+    function updateServicePrice(idx, newPrice) {
+      const val = Math.max(0, Number(newPrice) || 0);
+      services[idx].price = val;
+      saveState();
+      renderServiceOptions();
+      renderCatalog('all');
+      updateSummary();
+      renderAdminDashboard();
+    }
+
+    function toggleServiceActive(idx) {
+      services[idx].active = !services[idx].active;
+      saveState();
+      renderServiceOptions();
+      renderCatalog('all');
+      updateSummary();
+      renderAdminDashboard();
+    }
+
+    function resetDemoData() {
+      services = JSON.parse(JSON.stringify(DEFAULT_SERVICES));
+      bookings = JSON.parse(JSON.stringify(SAMPLE_BOOKINGS));
+      saveState();
+      renderServiceOptions();
+      renderCatalog('all');
+      updateSummary();
+      renderAdminDashboard();
+    }
+  </script>
+</body>
+</html>
